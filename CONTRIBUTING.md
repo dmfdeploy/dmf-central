@@ -105,6 +105,12 @@ The `ci` workflow in `.github/workflows/ci.yml` has these jobs:
 - **`working-model`** confirms that the working-model block in `AGENTS.md`,
   `CLAUDE.md` and `QWEN.md` matches the umbrella template. It checks out the
   umbrella repo, so it runs in CI only.
+- **`long-files`** warns on each changed file of more than 400 lines. It isn't a
+  required check, and a file's length never fails a PR.
+
+This repo has no Python, so the function rules don't apply here, and only the
+long-file warning does. For the policy, see
+[CODE-PRINCIPLES](https://github.com/dmfdeploy/dmfdeploy/blob/main/docs/CODE-PRINCIPLES.md).
 
 The `guard` workflow scans for secrets and vulnerabilities, lints the workflow
 files, and checks commit subjects. The `issue-link` workflow checks the issue
